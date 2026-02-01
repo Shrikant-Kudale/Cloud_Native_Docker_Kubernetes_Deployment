@@ -1,0 +1,19 @@
+{
+  "day": 1,
+  "date": "2026-02-01",
+  "topic": "Container Internals — Linux Namespaces, cgroups v2 & UnionFS",
+  "commit_messages": [
+    "docs(day-01): add architecture deep-dive for container internals",
+    "feat(day-01): add cgroup_v2_demo.sh",
+    "feat(day-01): add inspect_namespaces.sh",
+    "docs(day-01): add CLI cheat-sheet for container internals",
+    "fix(day-01): tighten defaults in cgroup_v2_demo.sh",
+    "feat(day-01): add oci_config.json",
+    "docs(day-01): document real-world production use cases for container internals",
+    "refactor(day-01): clean up naming and comments in inspect_namespaces.sh",
+    "docs(day-01): add security and performance trade-offs for container internals",
+    "perf(day-01): tune resource settings in oci_config.json",
+    "docs(day-01): add troubleshooting runbook for container internals",
+    "chore(day-01): finalize container internals lab and update README index"
+  ]
+}
