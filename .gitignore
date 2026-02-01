@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+crash.log
+
+# Secrets (sample dev secrets in this repo are intentionally non-sensitive)
+.env
+*.pem
+*.key
+
+# Generated artefacts
+Day-05/backups/*
+!Day-05/backups/.gitkeep
+sbom/
