@@ -1,0 +1,19 @@
+{
+  "day": 2,
+  "date": "2026-02-02",
+  "topic": "Writing Production Dockerfiles & Layer Caching Optimization",
+  "commit_messages": [
+    "docs(day-02): add architecture deep-dive for production Dockerfiles",
+    "feat(day-02): add .dockerignore",
+    "feat(day-02): add Dockerfile",
+    "docs(day-02): add CLI cheat-sheet for production Dockerfiles",
+    "fix(day-02): tighten defaults in .dockerignore",
+    "feat(day-02): add app",
+    "docs(day-02): document real-world production use cases for production Dockerfiles",
+    "refactor(day-02): clean up naming and comments in Dockerfile",
+    "docs(day-02): add security and performance trade-offs for production Dockerfiles",
+    "perf(day-02): tune resource settings in app",
+    "docs(day-02): add troubleshooting runbook for production Dockerfiles",
+    "chore(day-02): finalize production Dockerfiles lab and update README index"
+  ]
+}
