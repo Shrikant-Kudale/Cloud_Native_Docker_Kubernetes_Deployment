@@ -1,0 +1,16 @@
+# Usage: trivy image --config trivy.yaml <image>
+format: table
+exit-code: 1
+severity:
+  - HIGH
+  - CRITICAL
+ignore-unfixed: true
+scanners:
+  - vuln
+  - secret
+  - misconfig
+timeout: 10m
+cache:
+  backend: fs
+db:
+  skip-update: false
