@@ -1,0 +1,7 @@
+# Anti-pattern baseline: ships compiler, apt lists and source (~850 MB)
+FROM golang:1.23-bookworm
+WORKDIR /src
+COPY . .
+RUN go build -o /usr/local/bin/hello .
+EXPOSE 8080
+CMD ["hello"]
