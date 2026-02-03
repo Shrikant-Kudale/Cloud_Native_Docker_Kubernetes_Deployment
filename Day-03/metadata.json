@@ -1,0 +1,19 @@
+{
+  "day": 3,
+  "date": "2026-02-03",
+  "topic": "Multi-Stage Builds, Distroless & Scratch Minimal Images",
+  "commit_messages": [
+    "docs(day-03): add architecture deep-dive for multi-stage minimal images",
+    "feat(day-03): add Dockerfile",
+    "feat(day-03): add Dockerfile.distroless-python",
+    "docs(day-03): add CLI cheat-sheet for multi-stage minimal images",
+    "fix(day-03): tighten defaults in Dockerfile",
+    "feat(day-03): add Dockerfile.fat",
+    "docs(day-03): document real-world production use cases for multi-stage minimal images",
+    "refactor(day-03): clean up naming and comments in Dockerfile.distroless-python",
+    "docs(day-03): add security and performance trade-offs for multi-stage minimal images",
+    "perf(day-03): tune resource settings in Dockerfile.fat",
+    "docs(day-03): add troubleshooting runbook for multi-stage minimal images",
+    "chore(day-03): finalize multi-stage minimal images lab and update README index"
+  ]
+}
