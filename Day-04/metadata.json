@@ -1,0 +1,19 @@
+{
+  "day": 4,
+  "date": "2026-02-04",
+  "topic": "Docker Networking — Bridge, Host, Overlay, Macvlan & DNS",
+  "commit_messages": [
+    "docs(day-04): add architecture deep-dive for Docker networking",
+    "feat(day-04): add create_networks.sh",
+    "feat(day-04): add debug_packet_flow.sh",
+    "docs(day-04): add CLI cheat-sheet for Docker networking",
+    "fix(day-04): tighten defaults in create_networks.sh",
+    "feat(day-04): add docker-compose.yml",
+    "docs(day-04): document real-world production use cases for Docker networking",
+    "refactor(day-04): clean up naming and comments in debug_packet_flow.sh",
+    "docs(day-04): add security and performance trade-offs for Docker networking",
+    "perf(day-04): tune resource settings in docker-compose.yml",
+    "docs(day-04): add troubleshooting runbook for Docker networking",
+    "chore(day-04): finalize Docker networking lab and update README index"
+  ]
+}
