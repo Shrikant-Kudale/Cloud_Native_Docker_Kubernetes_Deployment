@@ -1,0 +1,53 @@
+name: net-demo
+
+services:
+  edge:
+    image: nginx:1.27-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      frontend:
+    depends_on:
+      - api
+
+  api:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text=api-response"]
+    networks:
+      frontend:
+        aliases:
+          - backend-api
+      backend:
+    expose:
+      - "5678"
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: example-only
+    networks:
+      backend:
+        ipv4_address: 172.31.0.10
+    # no ports published: reachable only from the backend network
+
+  debug:
+    image: nicolaka/netshoot:latest
+    command: ["sleep", "infinity"]
+    networks: [frontend, backend]
+    profiles: ["debug"]
+    cap_add: [NET_ADMIN, NET_RAW]
+
+networks:
+  frontend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  backend:
+    driver: bridge
+    internal: true          # no route to the outside world
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24
