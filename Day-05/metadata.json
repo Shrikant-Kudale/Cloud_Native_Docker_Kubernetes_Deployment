@@ -1,0 +1,19 @@
+{
+  "day": 5,
+  "date": "2026-02-05",
+  "topic": "Docker Storage — Volumes, Bind Mounts, tmpfs & Backup Drivers",
+  "commit_messages": [
+    "docs(day-05): add architecture deep-dive for Docker storage",
+    "feat(day-05): add backup_volume.sh",
+    "feat(day-05): add backups",
+    "docs(day-05): add CLI cheat-sheet for Docker storage",
+    "fix(day-05): tighten defaults in backup_volume.sh",
+    "feat(day-05): add docker-compose.yml",
+    "docs(day-05): document real-world production use cases for Docker storage",
+    "refactor(day-05): clean up naming and comments in backups",
+    "docs(day-05): add security and performance trade-offs for Docker storage",
+    "perf(day-05): tune resource settings in docker-compose.yml",
+    "docs(day-05): add troubleshooting runbook for Docker storage",
+    "chore(day-05): finalize Docker storage lab and update README index"
+  ]
+}
