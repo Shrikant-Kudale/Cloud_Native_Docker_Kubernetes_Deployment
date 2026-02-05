@@ -1,0 +1,60 @@
+name: storage-demo
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_DB: appdb
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    secrets:
+      - pg_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+      - /run/postgresql:size=8m,uid=70,gid=70
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d appdb"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    image: nginx:1.27-alpine
+    read_only: true
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+
+  backup:
+    image: alpine:3.20
+    profiles: ["backup"]
+    volumes:
+      - pgdata:/data:ro
+      - ./backups:/backup
+    command: ["sh", "-c", "tar czf /backup/pgdata-$$(date +%F).tgz -C /data ."]
+
+secrets:
+  pg_password:
+    file: ./pg_password.txt   # dev-only sample file; use a secret manager in prod
+
+volumes:
+  pgdata:
+    labels:
+      keep: "true"
