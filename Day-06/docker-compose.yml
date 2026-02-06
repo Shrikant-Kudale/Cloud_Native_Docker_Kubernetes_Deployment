@@ -1,0 +1,124 @@
+name: fullstack
+
+x-backend-env: &backend-env
+  DATABASE_HOST: postgres
+  DATABASE_NAME: ${POSTGRES_DB:-appdb}
+  DATABASE_USER: ${POSTGRES_USER:-app}
+  DATABASE_PASSWORD_FILE: /run/secrets/db_password
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-appdb}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [data]
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [data]
+
+  migrate:                       # init container pattern: run once, then exit 0
+    build: ./backend
+    image: fullstack-backend:local
+    command: ["python", "-m", "app.migrate"]
+    environment: *backend-env
+    secrets: [db_password]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+    networks: [data]
+
+  backend:
+    build: ./backend
+    image: fullstack-backend:local
+    environment: *backend-env
+    secrets: [db_password]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits: { cpus: "1.0", memory: 512M }
+    restart: unless-stopped
+    networks: [web, data]
+
+  worker:
+    image: fullstack-backend:local
+    command: ["celery", "-A", "app.tasks", "worker", "--loglevel=INFO", "--concurrency=2"]
+    environment: *backend-env
+    secrets: [db_password]
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [data]
+
+  frontend:
+    build: ./frontend
+    image: fullstack-frontend:local
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    networks: [web]
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin-dev-only
+    ports: ["127.0.0.1:5050:80"]
+    networks: [data]
+
+  flower:
+    image: mher/flower:2.0
+    profiles: ["monitoring"]
+    command: ["celery", "--broker=redis://redis:6379/1", "flower"]
+    ports: ["127.0.0.1:5555:5555"]
+    networks: [data]
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+
+volumes:
+  pgdata:
+  redisdata:
+
+networks:
+  web:
+  data:
+    internal: true
