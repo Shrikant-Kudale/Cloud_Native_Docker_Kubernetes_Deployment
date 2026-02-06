@@ -1,0 +1,19 @@
+{
+  "day": 6,
+  "date": "2026-02-06",
+  "topic": "Multi-Container Orchestration with Docker Compose",
+  "commit_messages": [
+    "docs(day-06): add architecture deep-dive for Compose full-stack",
+    "feat(day-06): add .env.example",
+    "feat(day-06): add backend",
+    "docs(day-06): add CLI cheat-sheet for Compose full-stack",
+    "fix(day-06): tighten defaults in .env.example",
+    "feat(day-06): add docker-compose.yml",
+    "docs(day-06): document real-world production use cases for Compose full-stack",
+    "refactor(day-06): clean up naming and comments in backend",
+    "docs(day-06): add security and performance trade-offs for Compose full-stack",
+    "perf(day-06): tune resource settings in docker-compose.yml",
+    "docs(day-06): add troubleshooting runbook for Compose full-stack",
+    "chore(day-06): finalize Compose full-stack lab and update README index"
+  ]
+}
