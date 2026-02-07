@@ -1,0 +1,26 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "archMap": [
+    { "architecture": "SCMP_ARCH_X86_64", "subArchitectures": ["SCMP_ARCH_X86", "SCMP_ARCH_X32"] },
+    { "architecture": "SCMP_ARCH_AARCH64", "subArchitectures": ["SCMP_ARCH_ARM"] }
+  ],
+  "syscalls": [
+    {
+      "names": [
+        "accept4", "access", "arch_prctl", "bind", "brk", "capget", "capset", "chdir", "clock_gettime",
+        "clone", "clone3", "close", "close_range", "connect", "dup", "dup2", "dup3", "epoll_create1",
+        "epoll_ctl", "epoll_pwait", "epoll_wait", "eventfd2", "execve", "exit", "exit_group", "faccessat",
+        "faccessat2", "fadvise64", "fcntl", "fstat", "fstatfs", "futex", "getcwd", "getdents64", "getegid",
+        "geteuid", "getgid", "getpeername", "getpid", "getppid", "getrandom", "getsockname", "getsockopt",
+        "gettid", "getuid", "ioctl", "listen", "lseek", "madvise", "mmap", "mprotect", "mremap", "munmap",
+        "nanosleep", "newfstatat", "openat", "pipe2", "poll", "ppoll", "prctl", "pread64", "prlimit64",
+        "read", "readlink", "readlinkat", "recvfrom", "recvmsg", "rseq", "rt_sigaction", "rt_sigprocmask",
+        "rt_sigreturn", "sched_getaffinity", "sched_yield", "select", "sendmsg", "sendto", "set_robust_list",
+        "set_tid_address", "setsockopt", "shutdown", "sigaltstack", "socket", "stat", "statx", "sysinfo",
+        "tgkill", "uname", "unlink", "wait4", "write", "writev"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    }
+  ]
+}
