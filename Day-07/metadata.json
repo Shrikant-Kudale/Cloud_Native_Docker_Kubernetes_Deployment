@@ -1,0 +1,19 @@
+{
+  "day": 7,
+  "date": "2026-02-07",
+  "topic": "Container Security Hardening & Supply Chain Signing",
+  "commit_messages": [
+    "docs(day-07): add architecture deep-dive for container security hardening",
+    "feat(day-07): add Dockerfile",
+    "feat(day-07): add app.py",
+    "docs(day-07): add CLI cheat-sheet for container security hardening",
+    "fix(day-07): tighten defaults in Dockerfile",
+    "feat(day-07): add apparmor-profile",
+    "docs(day-07): document real-world production use cases for container security hardening",
+    "refactor(day-07): clean up naming and comments in app.py",
+    "docs(day-07): add security and performance trade-offs for container security hardening",
+    "perf(day-07): tune resource settings in apparmor-profile",
+    "docs(day-07): add troubleshooting runbook for container security hardening",
+    "chore(day-07): finalize container security hardening lab and update README index"
+  ]
+}
