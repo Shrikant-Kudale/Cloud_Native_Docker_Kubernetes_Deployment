@@ -1,0 +1,27 @@
+#include <tunables/global>
+
+profile docker-hardened-app flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  network inet tcp,
+  network inet6 tcp,
+  deny network raw,
+  deny network packet,
+
+  deny capability sys_admin,
+  deny capability sys_ptrace,
+  deny capability sys_module,
+  capability net_bind_service,
+
+  /app/** r,
+  /usr/** rix,
+  /lib/** mr,
+  /tmp/** rw,
+  /proc/sys/kernel/random/uuid r,
+
+  deny /proc/sys/** w,
+  deny /sys/** w,
+  deny /etc/shadow rwklx,
+  deny mount,
+  deny ptrace,
+}
