@@ -1,0 +1,19 @@
+{
+  "day": 8,
+  "date": "2026-02-08",
+  "topic": "Kubernetes Control Plane & Node Architecture Deep Dive",
+  "commit_messages": [
+    "docs(day-08): add architecture deep-dive for Kubernetes architecture",
+    "feat(day-08): add containerd-config.toml",
+    "feat(day-08): add etcd_backup.sh",
+    "docs(day-08): add CLI cheat-sheet for Kubernetes architecture",
+    "fix(day-08): tighten defaults in containerd-config.toml",
+    "feat(day-08): add kind-cluster.yaml",
+    "docs(day-08): document real-world production use cases for Kubernetes architecture",
+    "refactor(day-08): clean up naming and comments in etcd_backup.sh",
+    "docs(day-08): add security and performance trade-offs for Kubernetes architecture",
+    "perf(day-08): tune resource settings in kind-cluster.yaml",
+    "docs(day-08): add troubleshooting runbook for Kubernetes architecture",
+    "chore(day-08): finalize Kubernetes architecture lab and update README index"
+  ]
+}
