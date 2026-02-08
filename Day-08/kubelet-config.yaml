@@ -1,0 +1,30 @@
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
+authentication:
+  anonymous: { enabled: false }
+  webhook: { enabled: true }
+authorization:
+  mode: Webhook
+readOnlyPort: 0
+serverTLSBootstrap: true
+rotateCertificates: true
+protectKernelDefaults: true
+maxPods: 110
+podPidsLimit: 4096
+systemReserved: { cpu: 200m, memory: 512Mi, ephemeral-storage: 1Gi }
+kubeReserved: { cpu: 200m, memory: 512Mi }
+evictionHard:
+  memory.available: "200Mi"
+  nodefs.available: "10%"
+  imagefs.available: "15%"
+evictionSoft:
+  memory.available: "500Mi"
+evictionSoftGracePeriod:
+  memory.available: "1m30s"
+imageGCHighThresholdPercent: 80
+imageGCLowThresholdPercent: 70
+containerLogMaxSize: 10Mi
+containerLogMaxFiles: 5
+shutdownGracePeriod: 60s
+shutdownGracePeriodCriticalPods: 20s
