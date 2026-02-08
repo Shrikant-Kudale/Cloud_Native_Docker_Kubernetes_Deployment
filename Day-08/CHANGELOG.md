@@ -1,3 +1,4 @@
 # Day 08 Changelog
 
 - 2026-02-08T19:11:45+05:30: docs(day-08): add security and performance trade-offs for Kubernetes architecture
+- 2026-02-08T19:36:55+05:30: perf(day-08): tune resource settings in kind-cluster.yaml
