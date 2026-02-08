@@ -1,0 +1,42 @@
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+kubernetesVersion: v1.32.0
+clusterName: prod-cluster
+controlPlaneEndpoint: "k8s-api.example.internal:6443"
+networking:
+  podSubnet: 192.168.0.0/16
+  serviceSubnet: 10.96.0.0/12
+etcd:
+  local:
+    dataDir: /var/lib/etcd
+    extraArgs:
+      - name: auto-compaction-retention
+        value: "1"
+      - name: quota-backend-bytes
+        value: "8589934592"
+apiServer:
+  extraArgs:
+    - name: audit-log-path
+      value: /var/log/kubernetes/audit.log
+    - name: audit-log-maxage
+      value: "30"
+    - name: encryption-provider-config
+      value: /etc/kubernetes/enc/encryption-config.yaml
+    - name: authorization-mode
+      value: Node,RBAC
+controllerManager:
+  extraArgs:
+    - name: terminated-pod-gc-threshold
+      value: "500"
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+nodeRegistration:
+  criSocket: unix:///run/containerd/containerd.sock
+  kubeletExtraArgs:
+    - name: node-ip
+      value: 10.0.1.10
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
