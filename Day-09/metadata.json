@@ -1,0 +1,19 @@
+{
+  "day": 9,
+  "date": "2026-02-09",
+  "topic": "Core Workloads — Pods, Multi-Container Patterns & ReplicaSets",
+  "commit_messages": [
+    "docs(day-09): add architecture deep-dive for pod patterns",
+    "feat(day-09): add pod-adapter.yaml",
+    "feat(day-09): add pod-ambassador.yaml",
+    "docs(day-09): add CLI cheat-sheet for pod patterns",
+    "fix(day-09): tighten defaults in pod-adapter.yaml",
+    "feat(day-09): add pod-init-container.yaml",
+    "docs(day-09): document real-world production use cases for pod patterns",
+    "refactor(day-09): clean up naming and comments in pod-ambassador.yaml",
+    "docs(day-09): add security and performance trade-offs for pod patterns",
+    "perf(day-09): tune resource settings in pod-init-container.yaml",
+    "docs(day-09): add troubleshooting runbook for pod patterns",
+    "chore(day-09): finalize pod patterns lab and update README index"
+  ]
+}
