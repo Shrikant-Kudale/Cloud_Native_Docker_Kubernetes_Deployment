@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluent-bit-sidecar-config
+data:
+  fluent-bit.conf: |
+    [SERVICE]
+        Flush        2
+        Log_Level    info
+    [INPUT]
+        Name         tail
+        Path         /var/log/app/*.log
+        Tag          app.*
+        Refresh_Interval 5
+    [OUTPUT]
+        Name         stdout
+        Match        *
+        Format       json_lines
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-with-sidecar
+  labels:
+    app: web-with-sidecar
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "while true; do echo \"$(date -Iseconds) level=info msg=request path=/api\" >> /var/log/app/app.log; sleep 2; done"]
+      volumeMounts:
+        - { name: logs, mountPath: /var/log/app }
+      resources:
+        requests: { cpu: 50m, memory: 32Mi }
+        limits: { cpu: 100m, memory: 64Mi }
+    - name: log-shipper
+      image: fluent/fluent-bit:3.2
+      volumeMounts:
+        - { name: logs, mountPath: /var/log/app, readOnly: true }
+        - { name: fb-config, mountPath: /fluent-bit/etc/fluent-bit.conf, subPath: fluent-bit.conf }
+      resources:
+        requests: { cpu: 20m, memory: 32Mi }
+        limits: { cpu: 100m, memory: 64Mi }
+  volumes:
+    - name: logs
+      emptyDir: { sizeLimit: 100Mi }
+    - name: fb-config
+      configMap:
+        name: fluent-bit-sidecar-config
