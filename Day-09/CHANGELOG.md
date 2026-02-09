@@ -5,3 +5,4 @@
 - 2026-02-09T17:34:13+05:30: perf(day-09): tune resource settings in pod-init-container.yaml
 - 2026-02-09T18:52:55+05:30: docs(day-09): add troubleshooting runbook for pod patterns
 - 2026-02-09T20:10:38+05:30: chore(day-09): finalize pod patterns lab and update README index
+- 2026-02-09T20:43:45+05:30: feat(day-09): add pod-init-container.yaml (follow-up 1)
