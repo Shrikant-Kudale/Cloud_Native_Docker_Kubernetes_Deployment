@@ -1,0 +1,25 @@
+# Production traffic -> currently "blue"
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop
+spec:
+  selector:
+    app: shop
+    version: blue
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+# Smoke-test endpoint pinned to the candidate (green)
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-preview
+spec:
+  selector:
+    app: shop
+    version: green
+  ports:
+    - port: 80
+      targetPort: 8080
