@@ -1,0 +1,19 @@
+{
+  "day": 10,
+  "date": "2026-02-10",
+  "topic": "Deployments & Zero-Downtime Release Strategies",
+  "commit_messages": [
+    "docs(day-10): add architecture deep-dive for release strategies",
+    "feat(day-10): add blue-green",
+    "feat(day-10): add canary",
+    "docs(day-10): add CLI cheat-sheet for release strategies",
+    "fix(day-10): tighten defaults in blue-green",
+    "feat(day-10): add deployment-rolling.yaml",
+    "docs(day-10): document real-world production use cases for release strategies",
+    "refactor(day-10): clean up naming and comments in canary",
+    "docs(day-10): add security and performance trade-offs for release strategies",
+    "perf(day-10): tune resource settings in deployment-rolling.yaml",
+    "docs(day-10): add troubleshooting runbook for release strategies",
+    "chore(day-10): finalize release strategies lab and update README index"
+  ]
+}
