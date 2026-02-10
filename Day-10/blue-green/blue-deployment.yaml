@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: shop, version: blue }
+  template:
+    metadata:
+      labels: { app: shop, version: blue }
+    spec:
+      containers:
+        - name: shop
+          image: ghcr.io/acme/shop:1.0.0
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: APP_VERSION, value: "1.0.0" }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
