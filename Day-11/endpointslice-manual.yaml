@@ -1,0 +1,23 @@
+# Service without selector + manually managed EndpointSlice (e.g. VM-hosted legacy DB)
+apiVersion: v1
+kind: Service
+metadata:
+  name: legacy-db
+spec:
+  ports:
+    - { name: pg, port: 5432, protocol: TCP }
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: legacy-db-1
+  labels:
+    kubernetes.io/service-name: legacy-db
+addressType: IPv4
+ports:
+  - { name: pg, protocol: TCP, port: 5432 }
+endpoints:
+  - addresses: ["10.20.30.40"]
+    conditions: { ready: true }
+  - addresses: ["10.20.30.41"]
+    conditions: { ready: true }
