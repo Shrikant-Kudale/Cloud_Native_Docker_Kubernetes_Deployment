@@ -1,0 +1,19 @@
+{
+  "day": 11,
+  "date": "2026-02-11",
+  "topic": "Kubernetes Services, CoreDNS & EndpointSlices",
+  "commit_messages": [
+    "docs(day-11): add architecture deep-dive for Services and DNS",
+    "feat(day-11): add coredns-configmap.yaml",
+    "feat(day-11): add dns-debug-pod.yaml",
+    "docs(day-11): add CLI cheat-sheet for Services and DNS",
+    "fix(day-11): tighten defaults in coredns-configmap.yaml",
+    "feat(day-11): add endpointslice-manual.yaml",
+    "docs(day-11): document real-world production use cases for Services and DNS",
+    "refactor(day-11): clean up naming and comments in dns-debug-pod.yaml",
+    "docs(day-11): add security and performance trade-offs for Services and DNS",
+    "perf(day-11): tune resource settings in endpointslice-manual.yaml",
+    "docs(day-11): add troubleshooting runbook for Services and DNS",
+    "chore(day-11): finalize Services and DNS lab and update README index"
+  ]
+}
