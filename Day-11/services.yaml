@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: orders }
+  template:
+    metadata:
+      labels: { app: orders }
+    spec:
+      containers:
+        - name: orders
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:8080", "-text=orders"]
+          ports:
+            - { name: http, containerPort: 8080 }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  type: ClusterIP
+  selector: { app: orders }
+  ports:
+    - { name: http, port: 80, targetPort: http, protocol: TCP }
+  internalTrafficPolicy: Cluster
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-nodeport
+spec:
+  type: NodePort
+  selector: { app: orders }
+  ports:
+    - { name: http, port: 80, targetPort: http, nodePort: 30080 }
+  externalTrafficPolicy: Local
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-lb
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: external
+    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+spec:
+  type: LoadBalancer
+  selector: { app: orders }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+  externalTrafficPolicy: Local
+  loadBalancerSourceRanges: ["0.0.0.0/0"]
+  trafficDistribution: PreferClose
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-sticky
+spec:
+  selector: { app: orders }
+  ports:
+    - { port: 80, targetPort: http }
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP: { timeoutSeconds: 3600 }
