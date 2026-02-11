@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-headless
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: false
+  selector: { app: web-sts }
+  ports:
+    - { name: http, port: 80, targetPort: 80 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: web-sts
+spec:
+  serviceName: web-headless
+  replicas: 3
+  selector:
+    matchLabels: { app: web-sts }
+  template:
+    metadata:
+      labels: { app: web-sts }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports:
+            - { name: http, containerPort: 80 }
+# DNS: web-sts-0.web-headless.default.svc.cluster.local -> pod IP (stable per ordinal)
+#      web-headless.default.svc.cluster.local           -> all ready pod IPs
