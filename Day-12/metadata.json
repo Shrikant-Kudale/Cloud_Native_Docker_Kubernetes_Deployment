@@ -1,0 +1,19 @@
+{
+  "day": 12,
+  "date": "2026-02-12",
+  "topic": "Ingress Controllers & Kubernetes Gateway API",
+  "commit_messages": [
+    "docs(day-12): add architecture deep-dive for Ingress and Gateway API",
+    "feat(day-12): add cert-manager-clusterissuer.yaml",
+    "feat(day-12): add gateway.yaml",
+    "docs(day-12): add CLI cheat-sheet for Ingress and Gateway API",
+    "fix(day-12): tighten defaults in cert-manager-clusterissuer.yaml",
+    "feat(day-12): add gatewayclass.yaml",
+    "docs(day-12): document real-world production use cases for Ingress and Gateway API",
+    "refactor(day-12): clean up naming and comments in gateway.yaml",
+    "docs(day-12): add security and performance trade-offs for Ingress and Gateway API",
+    "perf(day-12): tune resource settings in gatewayclass.yaml",
+    "docs(day-12): add troubleshooting runbook for Ingress and Gateway API",
+    "chore(day-12): finalize Ingress and Gateway API lab and update README index"
+  ]
+}
