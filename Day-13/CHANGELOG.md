@@ -4,3 +4,4 @@
 - 2026-02-13T16:03:58+05:30: perf(day-13): tune resource settings in external-secrets-vault.yaml
 - 2026-02-13T16:49:23+05:30: docs(day-13): add troubleshooting runbook for config and secrets
 - 2026-02-13T17:44:11+05:30: chore(day-13): finalize config and secrets lab and update README index
+- 2026-02-13T19:57:30+05:30: docs(day-13): document real-world production use cases for config and secrets (follow-up 1)
