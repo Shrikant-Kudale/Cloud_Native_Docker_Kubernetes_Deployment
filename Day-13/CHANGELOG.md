@@ -6,3 +6,4 @@
 - 2026-02-13T17:44:11+05:30: chore(day-13): finalize config and secrets lab and update README index
 - 2026-02-13T19:57:30+05:30: docs(day-13): document real-world production use cases for config and secrets (follow-up 1)
 - 2026-02-13T20:27:18+05:30: feat(day-13): add configmap.yaml (follow-up 2)
+- 2026-02-13T22:22:36+05:30: feat(day-13): add external-secrets-aws.yaml (follow-up 3)
