@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  LOG_LEVEL: info
+  FEATURE_FLAGS: "checkout_v2=true,recommendations=false"
+  app.yaml: |
+    server:
+      port: 8080
+      read_timeout: 5s
+    cache:
+      ttl: 60s
+---
+# Immutable, versioned by name: change => new object + rollout
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config-v2
+immutable: true
+data:
+  LOG_LEVEL: debug
+  app.yaml: |
+    server:
+      port: 8080
+      read_timeout: 10s
