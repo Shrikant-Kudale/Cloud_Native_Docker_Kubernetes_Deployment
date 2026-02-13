@@ -1,3 +1,4 @@
 # Day 13 Changelog
 
 - 2026-02-13T15:39:37+05:30: docs(day-13): add security and performance trade-offs for config and secrets
+- 2026-02-13T16:03:58+05:30: perf(day-13): tune resource settings in external-secrets-vault.yaml
