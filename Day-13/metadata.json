@@ -1,0 +1,19 @@
+{
+  "day": 13,
+  "date": "2026-02-13",
+  "topic": "Configuration & Secrets Management at Scale",
+  "commit_messages": [
+    "docs(day-13): add architecture deep-dive for config and secrets",
+    "feat(day-13): add configmap.yaml",
+    "feat(day-13): add external-secrets-aws.yaml",
+    "docs(day-13): add CLI cheat-sheet for config and secrets",
+    "fix(day-13): tighten defaults in configmap.yaml",
+    "feat(day-13): add external-secrets-vault.yaml",
+    "docs(day-13): document real-world production use cases for config and secrets",
+    "refactor(day-13): clean up naming and comments in external-secrets-aws.yaml",
+    "docs(day-13): add security and performance trade-offs for config and secrets",
+    "perf(day-13): tune resource settings in external-secrets-vault.yaml",
+    "docs(day-13): add troubleshooting runbook for config and secrets",
+    "chore(day-13): finalize config and secrets lab and update README index"
+  ]
+}
