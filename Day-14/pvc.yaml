@@ -1,0 +1,43 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: uploads-rwx
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: efs-shared
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: scratch-rwo
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3-delete
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uploader
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: uploader }
+  template:
+    metadata:
+      labels: { app: uploader }
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.36
+          command: ["sh", "-c", "echo $HOSTNAME >> /uploads/hosts.txt; sleep 3600"]
+          volumeMounts:
+            - { name: uploads, mountPath: /uploads }
+      volumes:
+        - name: uploads
+          persistentVolumeClaim: { claimName: uploads-rwx }
