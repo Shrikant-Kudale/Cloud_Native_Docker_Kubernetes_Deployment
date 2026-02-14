@@ -1,0 +1,30 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: ebs-snapclass
+driver: ebs.csi.aws.com
+deletionPolicy: Retain
+---
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshot
+metadata:
+  name: pg-0-snap
+spec:
+  volumeSnapshotClassName: ebs-snapclass
+  source:
+    persistentVolumeClaimName: data-pg-0
+---
+# Restore: new PVC from snapshot
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-pg-restore
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3-retain-db
+  resources:
+    requests: { storage: 50Gi }
+  dataSource:
+    name: pg-0-snap
+    kind: VolumeSnapshot
+    apiGroup: snapshot.storage.k8s.io
