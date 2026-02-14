@@ -1,0 +1,19 @@
+{
+  "day": 14,
+  "date": "2026-02-14",
+  "topic": "Persistent Storage — PV, PVC, StorageClasses & StatefulSets",
+  "commit_messages": [
+    "docs(day-14): add architecture deep-dive for persistent storage",
+    "feat(day-14): add postgres-statefulset.yaml",
+    "feat(day-14): add pvc.yaml",
+    "docs(day-14): add CLI cheat-sheet for persistent storage",
+    "fix(day-14): tighten defaults in postgres-statefulset.yaml",
+    "feat(day-14): add redis-statefulset.yaml",
+    "docs(day-14): document real-world production use cases for persistent storage",
+    "refactor(day-14): clean up naming and comments in pvc.yaml",
+    "docs(day-14): add security and performance trade-offs for persistent storage",
+    "perf(day-14): tune resource settings in redis-statefulset.yaml",
+    "docs(day-14): add troubleshooting runbook for persistent storage",
+    "chore(day-14): finalize persistent storage lab and update README index"
+  ]
+}
