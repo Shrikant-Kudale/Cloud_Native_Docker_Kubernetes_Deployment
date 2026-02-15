@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: etl-batch
+spec:
+  completions: 6
+  parallelism: 3
+  backoffLimit: 4
+  activeDeadlineSeconds: 3600
+  ttlSecondsAfterFinished: 86400
+  podFailurePolicy:
+    rules:
+      - action: FailJob           # bad input: retrying will not help
+        onExitCodes: { containerName: etl, operator: In, values: [42] }
+      - action: Ignore            # node drain / preemption should not count against backoffLimit
+        onPodConditions: [{ type: DisruptionTarget }]
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: etl
+          image: python:3.12-slim
+          command: ["python", "-c"]
+          args:
+            - |
+              import os, random, time
+              print("processing partition", os.environ.get("HOSTNAME"))
+              time.sleep(random.randint(3, 8))
+              print("done")
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { memory: 512Mi }
