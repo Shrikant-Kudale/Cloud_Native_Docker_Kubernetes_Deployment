@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pg-backup
+spec:
+  schedule: "30 2 * * *"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 900
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 172800
+      template:
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: pg-backup      # IRSA role with s3:PutObject on the backup bucket
+          containers:
+            - name: backup
+              image: postgres:16-alpine
+              envFrom:
+                - secretRef: { name: pg-secrets }
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -euo pipefail
+                  FILE=/tmp/appdb-$(date +%Y%m%d-%H%M%S).dump
+                  PGPASSWORD="$POSTGRES_PASSWORD" pg_dump -h pg-primary -U postgres -Fc appdb > "$FILE"
+                  apk add --no-cache aws-cli >/dev/null
+                  aws s3 cp "$FILE" "s3://acme-db-backups/pg/$(basename $FILE)" --sse AES256
+                  echo "backup uploaded: $(basename $FILE)"
+              resources:
+                requests: { cpu: 200m, memory: 256Mi }
+              volumeMounts:
+                - { name: tmp, mountPath: /tmp }
+          volumes:
+            - name: tmp
+              emptyDir: { sizeLimit: 10Gi }
