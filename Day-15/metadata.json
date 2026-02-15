@@ -1,0 +1,19 @@
+{
+  "day": 15,
+  "date": "2026-02-15",
+  "topic": "Jobs, CronJobs & DaemonSets for Cluster Operations",
+  "commit_messages": [
+    "docs(day-15): add architecture deep-dive for batch and node workloads",
+    "feat(day-15): add cronjob-pg-backup.yaml",
+    "feat(day-15): add daemonset-node-exporter.yaml",
+    "docs(day-15): add CLI cheat-sheet for batch and node workloads",
+    "fix(day-15): tighten defaults in cronjob-pg-backup.yaml",
+    "feat(day-15): add job-etl.yaml",
+    "docs(day-15): document real-world production use cases for batch and node workloads",
+    "refactor(day-15): clean up naming and comments in daemonset-node-exporter.yaml",
+    "docs(day-15): add security and performance trade-offs for batch and node workloads",
+    "perf(day-15): tune resource settings in job-etl.yaml",
+    "docs(day-15): add troubleshooting runbook for batch and node workloads",
+    "chore(day-15): finalize batch and node workloads lab and update README index"
+  ]
+}
