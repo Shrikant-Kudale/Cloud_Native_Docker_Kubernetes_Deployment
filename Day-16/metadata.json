@@ -1,0 +1,19 @@
+{
+  "day": 16,
+  "date": "2026-02-16",
+  "topic": "Resource Management, QoS Classes, Probes & PodDisruptionBudgets",
+  "commit_messages": [
+    "docs(day-16): add architecture deep-dive for resources and probes",
+    "feat(day-16): add limitrange-quota.yaml",
+    "feat(day-16): add pdb.yaml",
+    "docs(day-16): add CLI cheat-sheet for resources and probes",
+    "fix(day-16): tighten defaults in limitrange-quota.yaml",
+    "feat(day-16): add probes-deployment.yaml",
+    "docs(day-16): document real-world production use cases for resources and probes",
+    "refactor(day-16): clean up naming and comments in pdb.yaml",
+    "docs(day-16): add security and performance trade-offs for resources and probes",
+    "perf(day-16): tune resource settings in probes-deployment.yaml",
+    "docs(day-16): add troubleshooting runbook for resources and probes",
+    "chore(day-16): finalize resources and probes lab and update README index"
+  ]
+}
