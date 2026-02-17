@@ -1,0 +1,19 @@
+{
+  "day": 17,
+  "date": "2026-02-17",
+  "topic": "Advanced Scheduling — Affinity, Taints, Tolerations & Topology Spread",
+  "commit_messages": [
+    "docs(day-17): add architecture deep-dive for advanced scheduling",
+    "feat(day-17): add affinity-deployment.yaml",
+    "feat(day-17): add gpu-spot-tolerations.yaml",
+    "docs(day-17): add CLI cheat-sheet for advanced scheduling",
+    "fix(day-17): tighten defaults in affinity-deployment.yaml",
+    "feat(day-17): add node-labels-taints.sh",
+    "docs(day-17): document real-world production use cases for advanced scheduling",
+    "refactor(day-17): clean up naming and comments in gpu-spot-tolerations.yaml",
+    "docs(day-17): add security and performance trade-offs for advanced scheduling",
+    "perf(day-17): tune resource settings in node-labels-taints.sh",
+    "docs(day-17): add troubleshooting runbook for advanced scheduling",
+    "chore(day-17): finalize advanced scheduling lab and update README index"
+  ]
+}
