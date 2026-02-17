@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: inference }
+  template:
+    metadata:
+      labels: { app: inference }
+    spec:
+      tolerations:
+        - { key: nvidia.com/gpu, operator: Equal, value: present, effect: NoSchedule }
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - { key: accelerator, operator: In, values: [nvidia-a10g] }
+      containers:
+        - name: model
+          image: nvcr.io/nvidia/tritonserver:24.12-py3
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: batch-worker
+spec:
+  replicas: 10
+  selector:
+    matchLabels: { app: batch-worker }
+  template:
+    metadata:
+      labels: { app: batch-worker }
+    spec:
+      terminationGracePeriodSeconds: 90     # spot interruption gives ~2 min notice
+      tolerations:
+        - { key: capacity-type, operator: Equal, value: spot, effect: NoSchedule }
+        - { key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - { key: capacity-type, operator: In, values: [spot] }
+      containers:
+        - name: worker
+          image: busybox:1.36
+          command: ["sh", "-c", "while true; do sleep 30; done"]
+          resources:
+            requests: { cpu: 250m, memory: 128Mi }
