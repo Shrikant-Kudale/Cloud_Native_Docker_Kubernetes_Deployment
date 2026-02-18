@@ -1,0 +1,38 @@
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: aws-irsa
+spec:
+  podIdentity:
+    provider: aws
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: order-worker
+spec:
+  scaleTargetRef:
+    name: order-worker
+  minReplicaCount: 0
+  maxReplicaCount: 50
+  pollingInterval: 15
+  cooldownPeriod: 120
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 120
+  triggers:
+    - type: aws-sqs-queue
+      authenticationRef: { name: aws-irsa }
+      metadata:
+        queueURL: https://sqs.us-east-1.amazonaws.com/123456789012/orders
+        queueLength: "20"               # target messages per replica
+        awsRegion: us-east-1
+        scaleOnInFlight: "true"
+    - type: cron                        # pre-warm during business hours
+      metadata:
+        timezone: Asia/Kolkata
+        start: 0 9 * * 1-5
+        end: 0 21 * * 1-5
+        desiredReplicas: "3"
