@@ -1,0 +1,19 @@
+{
+  "day": 18,
+  "date": "2026-02-18",
+  "topic": "Autoscaling — HPA, VPA, KEDA & Cluster Autoscaler / Karpenter",
+  "commit_messages": [
+    "docs(day-18): add architecture deep-dive for autoscaling",
+    "feat(day-18): add hpa.yaml",
+    "feat(day-18): add karpenter-nodepool.yaml",
+    "docs(day-18): add CLI cheat-sheet for autoscaling",
+    "fix(day-18): tighten defaults in hpa.yaml",
+    "feat(day-18): add keda-kafka-scaledobject.yaml",
+    "docs(day-18): document real-world production use cases for autoscaling",
+    "refactor(day-18): clean up naming and comments in karpenter-nodepool.yaml",
+    "docs(day-18): add security and performance trade-offs for autoscaling",
+    "perf(day-18): tune resource settings in keda-kafka-scaledobject.yaml",
+    "docs(day-18): add troubleshooting runbook for autoscaling",
+    "chore(day-18): finalize autoscaling lab and update README index"
+  ]
+}
