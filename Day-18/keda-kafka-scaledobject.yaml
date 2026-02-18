@@ -1,0 +1,17 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: events-consumer
+spec:
+  scaleTargetRef:
+    name: events-consumer
+  minReplicaCount: 2
+  maxReplicaCount: 24            # never exceed partition count
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka.messaging.svc:9092
+        consumerGroup: events-consumer
+        topic: user-events
+        lagThreshold: "500"
+        offsetResetPolicy: latest
