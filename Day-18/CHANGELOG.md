@@ -1,3 +1,4 @@
 # Day 18 Changelog
 
 - 2026-02-18T16:38:39+05:30: docs(day-18): add security and performance trade-offs for autoscaling
+- 2026-02-18T17:17:09+05:30: perf(day-18): tune resource settings in keda-kafka-scaledobject.yaml
