@@ -1,0 +1,19 @@
+{
+  "day": 19,
+  "date": "2026-02-19",
+  "topic": "Kubernetes Security — RBAC, ServiceAccounts, NetworkPolicies & PSS",
+  "commit_messages": [
+    "docs(day-19): add architecture deep-dive for Kubernetes security",
+    "feat(day-19): add networkpolicies.yaml",
+    "feat(day-19): add pod-security-namespace.yaml",
+    "docs(day-19): add CLI cheat-sheet for Kubernetes security",
+    "fix(day-19): tighten defaults in networkpolicies.yaml",
+    "feat(day-19): add rbac.yaml",
+    "docs(day-19): document real-world production use cases for Kubernetes security",
+    "refactor(day-19): clean up naming and comments in pod-security-namespace.yaml",
+    "docs(day-19): add security and performance trade-offs for Kubernetes security",
+    "perf(day-19): tune resource settings in rbac.yaml",
+    "docs(day-19): add troubleshooting runbook for Kubernetes security",
+    "chore(day-19): finalize Kubernetes security lab and update README index"
+  ]
+}
