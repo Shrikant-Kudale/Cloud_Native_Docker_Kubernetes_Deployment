@@ -1,0 +1,18 @@
+replicaCount: 2
+config:
+  LOG_LEVEL: info
+  APP_ENV: staging
+ingress:
+  enabled: true
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+  hosts:
+    - host: webapp.staging.example.com
+      paths: [{ path: /, pathType: Prefix }]
+  tls:
+    - secretName: webapp-staging-tls
+      hosts: [webapp.staging.example.com]
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
