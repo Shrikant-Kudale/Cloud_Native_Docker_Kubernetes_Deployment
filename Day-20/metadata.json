@@ -1,0 +1,19 @@
+{
+  "day": 20,
+  "date": "2026-02-20",
+  "topic": "Packaging & Templating Applications with Helm",
+  "commit_messages": [
+    "docs(day-20): add architecture deep-dive for Helm chart",
+    "feat(day-20): add .helmignore",
+    "feat(day-20): add Chart.yaml",
+    "docs(day-20): add CLI cheat-sheet for Helm chart",
+    "fix(day-20): tighten defaults in .helmignore",
+    "feat(day-20): add NOTES.txt",
+    "docs(day-20): document real-world production use cases for Helm chart",
+    "refactor(day-20): clean up naming and comments in Chart.yaml",
+    "docs(day-20): add security and performance trade-offs for Helm chart",
+    "perf(day-20): tune resource settings in NOTES.txt",
+    "docs(day-20): add troubleshooting runbook for Helm chart",
+    "chore(day-20): finalize Helm chart lab and update README index"
+  ]
+}
