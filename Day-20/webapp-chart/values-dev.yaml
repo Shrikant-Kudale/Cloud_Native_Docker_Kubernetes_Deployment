@@ -1,0 +1,12 @@
+replicaCount: 1
+config:
+  LOG_LEVEL: debug
+  APP_ENV: dev
+ingress:
+  enabled: true
+  hosts:
+    - host: webapp.dev.example.com
+      paths: [{ path: /, pathType: Prefix }]
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 128Mi }
