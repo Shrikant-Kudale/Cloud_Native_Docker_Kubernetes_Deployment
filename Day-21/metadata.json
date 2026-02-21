@@ -1,0 +1,19 @@
+{
+  "day": 21,
+  "date": "2026-02-21",
+  "topic": "Declarative Multi-Environment Overlays with Kustomize",
+  "commit_messages": [
+    "docs(day-21): add architecture deep-dive for Kustomize overlays",
+    "feat(day-21): add base",
+    "feat(day-21): add build_all.sh",
+    "docs(day-21): add CLI cheat-sheet for Kustomize overlays",
+    "fix(day-21): tighten defaults in base",
+    "feat(day-21): add overlays",
+    "docs(day-21): document real-world production use cases for Kustomize overlays",
+    "refactor(day-21): clean up naming and comments in build_all.sh",
+    "docs(day-21): add security and performance trade-offs for Kustomize overlays",
+    "perf(day-21): tune resource settings in overlays",
+    "docs(day-21): add troubleshooting runbook for Kustomize overlays",
+    "chore(day-21): finalize Kustomize overlays lab and update README index"
+  ]
+}
