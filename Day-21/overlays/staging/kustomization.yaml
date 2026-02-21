@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-staging
+namePrefix: stg-
+resources:
+  - ../../base
+  - namespace.yaml
+images:
+  - name: ghcr.io/acme/shop
+    newTag: 1.4.3-rc1
+configMapGenerator:
+  - name: shop-config
+    behavior: merge
+    literals:
+      - FEATURE_NEW_CHECKOUT=true
+patches:
+  - path: patch-resources.yaml
