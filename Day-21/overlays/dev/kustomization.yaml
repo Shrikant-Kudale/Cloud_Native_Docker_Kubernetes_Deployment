@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: shop-dev
+namePrefix: dev-
+resources:
+  - ../../base
+  - namespace.yaml
+replicas:
+  - name: shop
+    count: 1
+images:
+  - name: ghcr.io/acme/shop
+    newTag: dev-latest
+configMapGenerator:
+  - name: shop-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=debug
+      - FEATURE_NEW_CHECKOUT=true
+patches:
+  - target: { kind: HorizontalPodAutoscaler, name: shop }
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 1
+      - op: replace
+        path: /spec/maxReplicas
+        value: 2
