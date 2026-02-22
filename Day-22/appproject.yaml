@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: shop
+  namespace: argocd
+spec:
+  description: Shop platform applications
+  sourceRepos:
+    - https://github.com/acme/shop-config.git
+  destinations:
+    - { server: https://kubernetes.default.svc, namespace: "shop-*" }
+  clusterResourceWhitelist:
+    - { group: "", kind: Namespace }
+  namespaceResourceBlacklist:
+    - { group: "", kind: ResourceQuota }
+  roles:
+    - name: deployer
+      description: CI may sync, not delete
+      policies:
+        - p, proj:shop:deployer, applications, sync, shop/*, allow
+        - p, proj:shop:deployer, applications, get, shop/*, allow
+  syncWindows:
+    - kind: deny
+      schedule: "0 9 * * 1-5"
+      duration: 3h
+      applications: ["shop-prod"]
+      manualSync: true
