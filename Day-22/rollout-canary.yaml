@@ -1,0 +1,60 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: shop
+  namespace: shop-prod
+spec:
+  replicas: 6
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: { app: shop }
+  template:
+    metadata:
+      labels: { app: shop }
+    spec:
+      containers:
+        - name: shop
+          image: ghcr.io/acme/shop:1.4.2
+          ports: [{ name: http, containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+  strategy:
+    canary:
+      canaryService: shop-canary
+      stableService: shop-stable
+      trafficRouting:
+        nginx:
+          stableIngress: shop
+      analysis:
+        templates:
+          - templateName: success-rate
+        startingStep: 1
+        args:
+          - { name: service, value: shop-canary }
+      steps:
+        - setWeight: 10
+        - pause: { duration: 2m }
+        - setWeight: 30
+        - pause: { duration: 5m }
+        - setWeight: 60
+        - pause: { duration: 5m }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-stable
+  namespace: shop-prod
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: http }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-canary
+  namespace: shop-prod
+spec:
+  selector: { app: shop }
+  ports: [{ port: 80, targetPort: http }]
