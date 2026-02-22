@@ -1,0 +1,19 @@
+{
+  "day": 22,
+  "date": "2026-02-22",
+  "topic": "GitOps Continuous Delivery with ArgoCD",
+  "commit_messages": [
+    "docs(day-22): add architecture deep-dive for ArgoCD GitOps",
+    "feat(day-22): add analysis-template.yaml",
+    "feat(day-22): add application.yaml",
+    "docs(day-22): add CLI cheat-sheet for ArgoCD GitOps",
+    "fix(day-22): tighten defaults in analysis-template.yaml",
+    "feat(day-22): add applicationset.yaml",
+    "docs(day-22): document real-world production use cases for ArgoCD GitOps",
+    "refactor(day-22): clean up naming and comments in application.yaml",
+    "docs(day-22): add security and performance trade-offs for ArgoCD GitOps",
+    "perf(day-22): tune resource settings in applicationset.yaml",
+    "docs(day-22): add troubleshooting runbook for ArgoCD GitOps",
+    "chore(day-22): finalize ArgoCD GitOps lab and update README index"
+  ]
+}
