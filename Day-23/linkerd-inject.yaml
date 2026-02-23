@@ -1,0 +1,49 @@
+# Linkerd equivalent: opt-in injection + route-level split
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop-linkerd
+  annotations:
+    linkerd.io/inject: enabled
+---
+apiVersion: policy.linkerd.io/v1beta3
+kind: Server
+metadata:
+  name: orders-http
+  namespace: shop-linkerd
+spec:
+  podSelector:
+    matchLabels: { app: orders }
+  port: http
+  proxyProtocol: HTTP/1
+---
+apiVersion: policy.linkerd.io/v1alpha1
+kind: AuthorizationPolicy
+metadata:
+  name: orders-from-frontend
+  namespace: shop-linkerd
+spec:
+  targetRef: { group: policy.linkerd.io, kind: Server, name: orders-http }
+  requiredAuthenticationRefs:
+    - { group: policy.linkerd.io, kind: MeshTLSAuthentication, name: frontend-identity }
+---
+apiVersion: policy.linkerd.io/v1alpha1
+kind: MeshTLSAuthentication
+metadata:
+  name: frontend-identity
+  namespace: shop-linkerd
+spec:
+  identities: ["frontend.shop-linkerd.serviceaccount.identity.linkerd.cluster.local"]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: orders-split
+  namespace: shop-linkerd
+spec:
+  parentRefs:
+    - { group: core, kind: Service, name: orders, port: 80 }
+  rules:
+    - backendRefs:
+        - { name: orders-v1, port: 80, weight: 90 }
+        - { name: orders-v2, port: 80, weight: 10 }
