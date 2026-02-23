@@ -1,0 +1,24 @@
+# Mesh-wide STRICT mTLS (applied in the root namespace)
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
+---
+# Exception: legacy metrics port scraped by non-mesh Prometheus
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: orders-metrics-permissive
+  namespace: shop
+spec:
+  selector:
+    matchLabels: { app: orders }
+  mtls:
+    mode: STRICT
+  portLevelMtls:
+    9090:
+      mode: PERMISSIVE
