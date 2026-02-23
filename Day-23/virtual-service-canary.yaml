@@ -1,0 +1,28 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: orders
+  namespace: shop
+spec:
+  hosts: [orders.shop.svc.cluster.local]
+  http:
+    - name: beta-testers
+      match:
+        - headers:
+            x-beta-user: { exact: "true" }
+      route:
+        - destination: { host: orders.shop.svc.cluster.local, subset: v2 }
+    - name: default-canary
+      route:
+        - destination: { host: orders.shop.svc.cluster.local, subset: v1 }
+          weight: 90
+        - destination: { host: orders.shop.svc.cluster.local, subset: v2 }
+          weight: 10
+      timeout: 5s
+      retries:
+        attempts: 3
+        perTryTimeout: 1500ms
+        retryOn: gateway-error,connect-failure,refused-stream,reset
+      mirror:
+        host: orders-shadow.shop.svc.cluster.local
+      mirrorPercentage: { value: 5.0 }
