@@ -1,0 +1,19 @@
+{
+  "day": 23,
+  "date": "2026-02-23",
+  "topic": "Service Mesh Architecture — Istio / Linkerd Traffic & mTLS",
+  "commit_messages": [
+    "docs(day-23): add architecture deep-dive for service mesh",
+    "feat(day-23): add authorization-policy.yaml",
+    "feat(day-23): add destination-rule.yaml",
+    "docs(day-23): add CLI cheat-sheet for service mesh",
+    "fix(day-23): tighten defaults in authorization-policy.yaml",
+    "feat(day-23): add fault-injection.yaml",
+    "docs(day-23): document real-world production use cases for service mesh",
+    "refactor(day-23): clean up naming and comments in destination-rule.yaml",
+    "docs(day-23): add security and performance trade-offs for service mesh",
+    "perf(day-23): tune resource settings in fault-injection.yaml",
+    "docs(day-23): add troubleshooting runbook for service mesh",
+    "chore(day-23): finalize service mesh lab and update README index"
+  ]
+}
