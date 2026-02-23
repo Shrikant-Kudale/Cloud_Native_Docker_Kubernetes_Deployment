@@ -1,0 +1,20 @@
+# Staging chaos: 5% aborts (503) and 10% 2s delays for the inventory service
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: inventory-chaos
+  namespace: shop
+spec:
+  hosts: [inventory.shop.svc.cluster.local]
+  http:
+    - fault:
+        abort:
+          percentage: { value: 5 }
+          httpStatus: 503
+        delay:
+          percentage: { value: 10 }
+          fixedDelay: 2s
+      route:
+        - destination: { host: inventory.shop.svc.cluster.local }
+      timeout: 3s
+      retries: { attempts: 2, perTryTimeout: 1s, retryOn: 5xx }
