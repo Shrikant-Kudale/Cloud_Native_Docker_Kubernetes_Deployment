@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: orders-slo
+  namespace: shop
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: orders.recording
+      interval: 30s
+      rules:
+        - record: service:http_requests:rate5m
+          expr: sum by (service) (rate(http_requests_total[5m]))
+        - record: service:http_errors:ratio_rate5m
+          expr: |
+            sum by (service) (rate(http_requests_total{status=~"5.."}[5m]))
+            / sum by (service) (rate(http_requests_total[5m]))
+        - record: service:http_errors:ratio_rate1h
+          expr: |
+            sum by (service) (rate(http_requests_total{status=~"5.."}[1h]))
+            / sum by (service) (rate(http_requests_total[1h]))
+        - record: service:http_latency_p99:5m
+          expr: histogram_quantile(0.99, sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))
+    - name: orders.slo-alerts      # SLO: 99.9% availability (error budget 0.1%)
+      rules:
+        - alert: OrdersErrorBudgetFastBurn
+          expr: |
+            service:http_errors:ratio_rate1h{service="orders"} > (14.4 * 0.001)
+            and service:http_errors:ratio_rate5m{service="orders"} > (14.4 * 0.001)
+          for: 2m
+          labels: { severity: page, team: orders }
+          annotations:
+            summary: "orders burning error budget 14.4x too fast"
+            runbook_url: https://runbooks.example.com/orders/error-budget
+        - alert: OrdersLatencyP99High
+          expr: service:http_latency_p99:5m{service="orders"} > 0.5
+          for: 10m
+          labels: { severity: ticket, team: orders }
+          annotations:
+            summary: "orders p99 latency above 500ms for 10m"
+        - alert: OrdersPodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total{namespace="shop",pod=~"orders-.*"}[15m]) > 3
+          labels: { severity: page }
+          annotations:
+            summary: "{{ $labels.pod }} restarting repeatedly"
