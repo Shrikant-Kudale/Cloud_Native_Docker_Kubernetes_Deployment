@@ -1,0 +1,19 @@
+{
+  "day": 24,
+  "date": "2026-02-24",
+  "topic": "Cloud-Native Observability — Prometheus, Grafana, Loki & OpenTelemetry",
+  "commit_messages": [
+    "docs(day-24): add architecture deep-dive for observability stack",
+    "feat(day-24): add alertmanager-config.yaml",
+    "feat(day-24): add app",
+    "docs(day-24): add CLI cheat-sheet for observability stack",
+    "fix(day-24): tighten defaults in alertmanager-config.yaml",
+    "feat(day-24): add dashboards",
+    "docs(day-24): document real-world production use cases for observability stack",
+    "refactor(day-24): clean up naming and comments in app",
+    "docs(day-24): add security and performance trade-offs for observability stack",
+    "perf(day-24): tune resource settings in dashboards",
+    "docs(day-24): add troubleshooting runbook for observability stack",
+    "chore(day-24): finalize observability stack lab and update README index"
+  ]
+}
