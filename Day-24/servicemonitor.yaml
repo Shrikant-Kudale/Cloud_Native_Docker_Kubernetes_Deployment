@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: orders
+  namespace: shop
+  labels:
+    release: kps
+spec:
+  namespaceSelector:
+    matchNames: [shop]
+  selector:
+    matchLabels:
+      app: orders
+  endpoints:
+    - port: http                  # Service port *name*
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+      honorLabels: true
+      relabelings:
+        - sourceLabels: [__meta_kubernetes_pod_node_name]
+          targetLabel: node
+  sampleLimit: 50000
+  targetLimit: 50
