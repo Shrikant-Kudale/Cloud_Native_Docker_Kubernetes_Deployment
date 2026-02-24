@@ -1,0 +1,27 @@
+{
+  "title": "Service RED Overview",
+  "uid": "service-red",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-3h", "to": "now" },
+  "templating": {
+    "list": [
+      { "name": "service", "type": "query", "datasource": "Prometheus",
+        "query": "label_values(http_requests_total, service)", "refresh": 2 }
+    ]
+  },
+  "panels": [
+    { "id": 1, "type": "timeseries", "title": "Request rate (req/s)", "gridPos": { "x": 0, "y": 0, "w": 8, "h": 8 },
+      "targets": [{ "expr": "sum(rate(http_requests_total{service=\"$service\"}[5m]))", "legendFormat": "rate" }] },
+    { "id": 2, "type": "timeseries", "title": "Error ratio", "gridPos": { "x": 8, "y": 0, "w": 8, "h": 8 },
+      "targets": [{ "expr": "sum(rate(http_requests_total{service=\"$service\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{service=\"$service\"}[5m]))", "legendFormat": "errors" }] },
+    { "id": 3, "type": "timeseries", "title": "Latency p50 / p99", "gridPos": { "x": 16, "y": 0, "w": 8, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.5, sum by (le) (rate(http_request_duration_seconds_bucket{service=\"$service\"}[5m])))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{service=\"$service\"}[5m])))", "legendFormat": "p99" }
+      ] },
+    { "id": 4, "type": "logs", "title": "Error logs", "datasource": "Loki", "gridPos": { "x": 0, "y": 8, "w": 24, "h": 10 },
+      "targets": [{ "expr": "{app=\"$service\"} | json | level=\"ERROR\"" }] }
+  ]
+}
