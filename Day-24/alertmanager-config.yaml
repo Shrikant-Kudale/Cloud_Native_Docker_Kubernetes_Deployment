@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: orders-routing
+  namespace: shop
+  labels:
+    release: kps
+spec:
+  route:
+    receiver: slack-tickets
+    groupBy: [alertname, service]
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 4h
+    routes:
+      - receiver: pagerduty
+        matchers:
+          - { name: severity, value: page }
+  receivers:
+    - name: pagerduty
+      pagerdutyConfigs:
+        - routingKey: { name: pagerduty-key, key: routingKey }
+    - name: slack-tickets
+      slackConfigs:
+        - apiURL: { name: slack-webhook, key: url }
+          channel: "#orders-alerts"
+          sendResolved: true
