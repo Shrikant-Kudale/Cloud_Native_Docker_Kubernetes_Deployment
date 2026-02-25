@@ -1,0 +1,19 @@
+{
+  "day": 25,
+  "date": "2026-02-25",
+  "topic": "Managed Cloud Kubernetes — AWS EKS, GKE & Azure AKS Blueprints",
+  "commit_messages": [
+    "docs(day-25): add architecture deep-dive for managed Kubernetes IaC",
+    "feat(day-25): add aks",
+    "feat(day-25): add gke",
+    "docs(day-25): add CLI cheat-sheet for managed Kubernetes IaC",
+    "fix(day-25): tighten defaults in aks",
+    "feat(day-25): add irsa.tf",
+    "docs(day-25): document real-world production use cases for managed Kubernetes IaC",
+    "refactor(day-25): clean up naming and comments in gke",
+    "docs(day-25): add security and performance trade-offs for managed Kubernetes IaC",
+    "perf(day-25): tune resource settings in irsa.tf",
+    "docs(day-25): add troubleshooting runbook for managed Kubernetes IaC",
+    "chore(day-25): finalize managed Kubernetes IaC lab and update README index"
+  ]
+}
