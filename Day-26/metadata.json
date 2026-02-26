@@ -1,0 +1,19 @@
+{
+  "day": 26,
+  "date": "2026-02-26",
+  "topic": "Serverless Containers — AWS ECS Fargate, Google Cloud Run & Azure Container Apps",
+  "commit_messages": [
+    "docs(day-26): add architecture deep-dive for serverless containers",
+    "feat(day-26): add app",
+    "feat(day-26): add azure-container-apps",
+    "docs(day-26): add CLI cheat-sheet for serverless containers",
+    "fix(day-26): tighten defaults in app",
+    "feat(day-26): add cloud-run",
+    "docs(day-26): document real-world production use cases for serverless containers",
+    "refactor(day-26): clean up naming and comments in azure-container-apps",
+    "docs(day-26): add security and performance trade-offs for serverless containers",
+    "perf(day-26): tune resource settings in cloud-run",
+    "docs(day-26): add troubleshooting runbook for serverless containers",
+    "chore(day-26): finalize serverless containers lab and update README index"
+  ]
+}
