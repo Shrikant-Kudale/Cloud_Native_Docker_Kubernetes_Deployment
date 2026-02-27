@@ -1,0 +1,159 @@
+name: ci-cd
+
+on:
+  pull_request:
+    paths: ["app/**", "deploy/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        default: staging
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY_GHCR: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}/api
+  AWS_REGION: us-east-1
+  ECR_REPO: 123456789012.dkr.ecr.us-east-1.amazonaws.com/api
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: app/Dockerfile
+          config: .hadolint.yaml
+      - name: Install kustomize + kubeconform
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          sudo mv kubeconform /usr/local/bin/
+      - name: Validate manifests
+        run: |
+          kubectl kustomize deploy/overlays/prod | kubeconform -strict -ignore-missing-schemas -summary -
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Unit tests
+        run: |
+          pip install -r app/requirements.txt pytest httpx
+          pytest -q app
+
+  build-scan-push:
+    needs: lint
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write          # OIDC for AWS + Cosign keyless
+      security-events: write
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Login GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY_GHCR }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/github-actions-ecr-push
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Login ECR
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: |
+            ${{ env.REGISTRY_GHCR }}/${{ env.IMAGE_NAME }}
+            ${{ env.ECR_REPO }}
+          tags: |
+            type=sha,format=long
+            type=raw,value=latest,enable={{is_default_branch}}
+      - name: Build (multi-arch) and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: app
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+          provenance: mode=max
+          sbom: true
+      - name: Trivy scan (gate)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ env.REGISTRY_GHCR }}/${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: sarif
+          output: trivy.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: trivy.sarif }
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign image (keyless)
+        run: |
+          cosign sign --yes ${{ env.REGISTRY_GHCR }}/${{ env.IMAGE_NAME }}@${{ steps.build.outputs.digest }}
+          cosign sign --yes ${{ env.ECR_REPO }}@${{ steps.build.outputs.digest }}
+
+  promote-staging:
+    needs: build-scan-push
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump digest in staging overlay
+        run: ./scripts/promote_image.sh staging "${{ env.REGISTRY_GHCR }}/${{ env.IMAGE_NAME }}" "${{ needs.build-scan-push.outputs.digest }}"
+      - name: Commit and push
+        run: |
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add deploy
+          git commit -m "chore(release): promote api ${{ github.sha }} to staging" || echo "nothing to commit"
+          git push
+
+  promote-production:
+    needs: [build-scan-push, promote-staging]
+    if: github.event_name == 'workflow_dispatch' && inputs.environment == 'production'
+    runs-on: ubuntu-latest
+    environment: production        # requires manual approval via protection rules
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump digest in prod overlay
+        run: ./scripts/promote_image.sh prod "${{ env.REGISTRY_GHCR }}/${{ env.IMAGE_NAME }}" "${{ needs.build-scan-push.outputs.digest }}"
+      - name: Open promotion PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: promote/prod-${{ github.sha }}
+          title: "Promote api ${{ github.sha }} to production"
+          commit-message: "chore(release): promote api ${{ github.sha }} to production"
+          body: "ArgoCD will sync us-east-1 and eu-west-1 after merge."
