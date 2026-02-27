@@ -1,0 +1,19 @@
+{
+  "day": 27,
+  "date": "2026-02-27",
+  "topic": "End-to-End CI/CD Pipeline — GitHub Actions to Multi-Region Cloud",
+  "commit_messages": [
+    "docs(day-27): add architecture deep-dive for CI/CD pipeline",
+    "feat(day-27): add .github",
+    "feat(day-27): add .hadolint.yaml",
+    "docs(day-27): add CLI cheat-sheet for CI/CD pipeline",
+    "fix(day-27): tighten defaults in .github",
+    "feat(day-27): add app",
+    "docs(day-27): document real-world production use cases for CI/CD pipeline",
+    "refactor(day-27): clean up naming and comments in .hadolint.yaml",
+    "docs(day-27): add security and performance trade-offs for CI/CD pipeline",
+    "perf(day-27): tune resource settings in app",
+    "docs(day-27): add troubleshooting runbook for CI/CD pipeline",
+    "chore(day-27): finalize CI/CD pipeline lab and update README index"
+  ]
+}
