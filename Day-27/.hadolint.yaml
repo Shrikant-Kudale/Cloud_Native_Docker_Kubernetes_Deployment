@@ -1,0 +1,9 @@
+failure-threshold: warning
+ignored:
+  - DL3008      # pin apt versions (managed through base-image digest updates)
+trustedRegistries:
+  - docker.io
+  - ghcr.io
+  - gcr.io
+label-schema:
+  org.opencontainers.image.source: url
