@@ -1,0 +1,19 @@
+{
+  "day": 28,
+  "date": "2026-02-28",
+  "topic": "End-to-End Capstone — Production E-Commerce Microservices Platform",
+  "commit_messages": [
+    "docs(day-28): add architecture deep-dive for e-commerce capstone",
+    "feat(day-28): add FINOPS.md",
+    "feat(day-28): add docker-compose.yml",
+    "docs(day-28): add CLI cheat-sheet for e-commerce capstone",
+    "fix(day-28): tighten defaults in FINOPS.md",
+    "feat(day-28): add helm",
+    "docs(day-28): document real-world production use cases for e-commerce capstone",
+    "refactor(day-28): clean up naming and comments in docker-compose.yml",
+    "docs(day-28): add security and performance trade-offs for e-commerce capstone",
+    "perf(day-28): tune resource settings in helm",
+    "docs(day-28): add troubleshooting runbook for e-commerce capstone",
+    "chore(day-28): finalize e-commerce capstone lab and update README index"
+  ]
+}
