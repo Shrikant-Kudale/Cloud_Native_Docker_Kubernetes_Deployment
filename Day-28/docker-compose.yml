@@ -1,0 +1,42 @@
+name: ecommerce
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: shop, POSTGRES_USER: shop, POSTGRES_PASSWORD: shop-dev-password }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shop -d shop"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+  inventory:
+    build: ./services/inventory
+    environment: &env
+      DB_HOST: postgres
+      REDIS_URL: redis://redis:6379/0
+      INVENTORY_URL: http://inventory:8080
+      ORDERS_URL: http://orders:8080
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+  orders:
+    build: ./services/orders
+    environment: *env
+    depends_on: [inventory]
+  notifications:
+    build: ./services/notifications
+    environment: *env
+    depends_on:
+      redis: { condition: service_healthy }
+  gateway:
+    build: ./services/gateway
+    environment: *env
+    ports: ["8080:8080"]
+    depends_on: [orders, inventory]
+volumes:
+  pgdata:
