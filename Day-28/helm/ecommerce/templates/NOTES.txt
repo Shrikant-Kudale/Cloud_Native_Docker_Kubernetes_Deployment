@@ -1,0 +1,6 @@
+E-commerce platform installed in namespace {{ .Values.global.namespace }}.
+Data tier (PostgreSQL/Redis StatefulSets) and NetworkPolicies live in k8s/base — apply them first:
+  kubectl apply -k k8s/base   (or use CloudNativePG / managed services)
+Smoke test:
+  kubectl -n {{ .Values.global.namespace }} port-forward svc/gateway 8080:80
+  ./smoke_test.sh http://localhost:8080

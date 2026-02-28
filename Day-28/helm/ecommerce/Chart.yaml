@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ecommerce
+description: E-commerce microservices (gateway, orders, inventory, notifications)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
