@@ -1,0 +1,23 @@
+global:
+  namespace: shop
+  imageRegistry: ghcr.io/acme
+  imageTag: "1.0.0"
+
+config:
+  DB_HOST: postgres
+  DB_NAME: shop
+  DB_USER: shop
+  REDIS_URL: redis://redis:6379/0
+  INVENTORY_URL: http://inventory
+  ORDERS_URL: http://orders
+
+existingSecret: shop-db     # created by ExternalSecret / SealedSecret in real environments
+
+services:
+  gateway:       { replicas: 3, minReplicas: 3, maxReplicas: 20, cpu: 200m, memory: 256Mi }
+  orders:        { replicas: 3, minReplicas: 3, maxReplicas: 15, cpu: 250m, memory: 256Mi }
+  inventory:     { replicas: 2, minReplicas: 2, maxReplicas: 10, cpu: 200m, memory: 256Mi }
+  notifications: { replicas: 2, minReplicas: 2, maxReplicas: 8,  cpu: 100m, memory: 128Mi }
+
+hpa:
+  targetCPU: 65
