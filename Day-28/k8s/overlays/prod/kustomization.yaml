@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - { name: ghcr.io/acme/ecommerce-gateway, newTag: 1.0.0 }
+  - { name: ghcr.io/acme/ecommerce-orders, newTag: 1.0.0 }
+  - { name: ghcr.io/acme/ecommerce-inventory, newTag: 1.0.0 }
+  - { name: ghcr.io/acme/ecommerce-notifications, newTag: 1.0.0 }
+patches:
+  - target: { kind: StatefulSet, name: postgres }
+    patch: |-
+      - op: replace
+        path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
+        value: 100Gi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/memory
+        value: 4Gi
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits/memory
+        value: 4Gi
+  - target: { kind: HorizontalPodAutoscaler, name: gateway }
+    patch: |-
+      - op: replace
+        path: /spec/minReplicas
+        value: 6

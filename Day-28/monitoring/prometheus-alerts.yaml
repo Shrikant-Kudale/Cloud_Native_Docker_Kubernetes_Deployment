@@ -1,0 +1,69 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: shop-services
+  namespace: shop
+  labels: { release: kps }
+spec:
+  selector:
+    matchLabels: { part-of: ecommerce }
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: shop-alerts
+  namespace: shop
+  labels: { release: kps }
+spec:
+  groups:
+    - name: shop.availability
+      rules:
+        - alert: GatewayHighErrorRate
+          expr: |
+            sum(rate(http_requests_total{service="gateway",status=~"5.."}[5m]))
+            / sum(rate(http_requests_total{service="gateway"}[5m])) > 0.02
+          for: 5m
+          labels: { severity: page }
+          annotations:
+            summary: "Gateway 5xx ratio above 2% for 5 minutes"
+        - alert: OrdersRejectedSpike
+          expr: sum(rate(orders_created_total{status="rejected"}[10m])) > 1
+          for: 10m
+          labels: { severity: ticket }
+          annotations:
+            summary: "Order rejections (stock) elevated - check inventory sync"
+        - alert: NotificationsStalled
+          expr: sum(rate(notifications_sent_total[15m])) == 0 and sum(rate(orders_created_total{status="confirmed"}[15m])) > 0
+          for: 15m
+          labels: { severity: page }
+          annotations:
+            summary: "Orders are confirmed but no notifications are being sent"
+    - name: shop.platform
+      rules:
+        - alert: PostgresNotReady
+          expr: kube_statefulset_status_replicas_ready{namespace="shop",statefulset="postgres"} < 1
+          for: 2m
+          labels: { severity: page }
+          annotations:
+            summary: "PostgreSQL has no ready replicas"
+        - alert: PodCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total{namespace="shop"}[15m]) > 3
+          labels: { severity: page }
+          annotations:
+            summary: "{{ $labels.pod }} is crash looping"
+        - alert: HPAMaxedOut
+          expr: kube_horizontalpodautoscaler_status_current_replicas{namespace="shop"} == kube_horizontalpodautoscaler_spec_max_replicas{namespace="shop"}
+          for: 15m
+          labels: { severity: ticket }
+          annotations:
+            summary: "{{ $labels.horizontalpodautoscaler }} pinned at max replicas for 15m"
+        - alert: PVCAlmostFull
+          expr: kubelet_volume_stats_available_bytes{namespace="shop"} / kubelet_volume_stats_capacity_bytes{namespace="shop"} < 0.15
+          for: 10m
+          labels: { severity: ticket }
+          annotations:
+            summary: "PVC {{ $labels.persistentvolumeclaim }} has less than 15% free"
