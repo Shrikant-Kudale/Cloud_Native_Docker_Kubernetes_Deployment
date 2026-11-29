@@ -63,38 +63,6 @@ Namespaces/cgroups ─► Dockerfile ─► Multi-stage ─► Networking ─►
 | 27 | 2026-02-27 | [`Day-27`](Day-27/) | End-to-End CI/CD Pipeline — GitHub Actions to Multi-Region Cloud |
 | 28 | 2026-02-28 | [`Day-28`](Day-28/) | End-to-End Capstone — Production E-Commerce Microservices Platform |
 
-## Repository layout
-
-```
-Cloud-Native-Docker-Kubernetes-Deployment/
-├── README.md                    # this file
-├── repo_metadata.json           # repo metadata + day → date → files manifest
-├── backdate_commit_pipeline.py  # interactive, stdlib-only commit generator
-├── .gitignore
-└── Day-01 … Day-28/
-    ├── README.md                # deep-dive, cheat-sheet, use cases, trade-offs, runbook
-    ├── metadata.json            # day, ISO date, topic, 12 commit messages
-    └── …                        # Dockerfiles, YAML, Helm, Terraform, scripts, sample services
-```
-
 ## Prerequisites (for when you apply the labs)
 
 Docker 26+ with BuildKit/buildx, kubectl 1.30+, kind or minikube, Helm 3.14+, Kustomize 5+, Terraform 1.7+, cloud CLIs (aws, gcloud, az), Trivy, Syft, Cosign, istioctl and the ArgoCD CLI as needed per day.
-
-## Using the commit pipeline
-
-```bash
-unzip Cloud-Native-Docker-Kubernetes-Deployment.zip && cd Cloud-Native-Docker-Kubernetes-Deployment
-python backdate_commit_pipeline.py        # asks for min/max commits per day
-git remote add origin <your-repo-url>
-git push -u origin main
-```
-
-Set `git config user.name` / `user.email` first (the script will ask if they are missing). Use the email associated with your GitHub account so commits are attributed to it.
-
-## Suggested study flow
-
-1. Read the day's `README.md` (≈15 min).
-2. Skim the manifests/code and run them in a disposable lab (kind/minikube or a sandbox cloud account).
-3. Answer the troubleshooting table by deliberately breaking something.
-4. Commit your own notes alongside the day's folder.
